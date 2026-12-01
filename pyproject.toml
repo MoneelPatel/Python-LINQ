@@ -1,0 +1,23 @@
+[project]
+name = "python-linq"
+version = "0.1.0"
+description = "LINQ-style queries for Python, plus a static analyzer that finds mergeable queries."
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["pylinq*", "merge_analyzer*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# Lets the tests import pylinq / merge_analyzer without installing the project.
+pythonpath = ["."]
+# importlib mode avoids name clashes between tests/pylinq/ and the real pylinq package.
+addopts = "--import-mode=importlib"
